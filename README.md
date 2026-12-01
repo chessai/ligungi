@@ -20,3 +20,4 @@ PLAYWRIGHT_CORE=<path to playwright-core's index.mjs> CHROME=<path to a Chromium
 | `08-after-try-again.png` | After Try again: Komugi's move |
 | `09-model-not-installed.png` | A server without the model: Komugi disabled, with why |
 | `10-pt-dark-form.png` | Portuguese, dark theme |
+| `11-lookup-failed-check-again.png` | The lookup got no answer: Komugi disabled, the form says it could not check, and Check again |

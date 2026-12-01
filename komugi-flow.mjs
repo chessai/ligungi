@@ -132,7 +132,25 @@ const setUpKomugi = async (page, { color = 'white', strength = 'casual' } = {}) 
   await context.close();
 }
 
-// 5. Portuguese, dark theme.
+// 5. A lookup that gets no answer: the form says it could not check, and Check again finds Komugi.
+{
+  let down = true;
+  const { context, page } = await open({
+    route: (c) => c.route('**/komugi/*.json', (route) => (down ? route.abort('failed') : route.continue())),
+  });
+  await page.goto(`${BASE}/computer`);
+  await page.locator('label[for="ai-mode-advanced"]').waitFor();
+  await pick(page, 'ai-mode-advanced');
+  await waitText(page, () => document.body.innerText.includes('Could not check'), 30_000);
+  await shot(page, '11-lookup-failed-check-again', true);
+  down = false;
+  await page.getByRole('button', { name: 'Check again' }).click();
+  await page.locator('label[for="ai-opponent-komugi"]:not(.is-disabled)').waitFor();
+  console.log('check again: Komugi offered');
+  await context.close();
+}
+
+// 6. Portuguese, dark theme.
 {
   const { context, page } = await open({ lang: 'pt', theme: 'dark' });
   await page.goto(`${BASE}/computer`);
