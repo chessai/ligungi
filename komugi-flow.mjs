@@ -106,7 +106,8 @@ const setUpKomugi = async (page, { color = 'white', strength = 'casual' } = {}) 
 {
   let blocked = true;
   const { context, page } = await open({
-    route: (c) => c.route('**/komugi/*.onnx', (route) => (blocked ? route.abort() : route.continue())),
+    // Only the download: the setup's check for the model (a HEAD request) still finds it.
+    route: (c) => c.route('**/komugi/*.onnx', (route) => (blocked && route.request().method() === 'GET' ? route.abort() : route.continue())),
   });
   await setUpKomugi(page, { color: 'black' });
   await page.locator('form button[type="submit"]').click();
