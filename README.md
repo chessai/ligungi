@@ -21,3 +21,12 @@ PLAYWRIGHT_CORE=<path to playwright-core's index.mjs> CHROME=<path to a Chromium
 | `09-model-not-installed.png` | A server without the model: Komugi disabled, with why |
 | `10-pt-dark-form.png` | Portuguese, dark theme |
 | `11-lookup-failed-check-again.png` | The lookup got no answer: Komugi disabled, the form says it could not check, and Check again |
+
+## The failure notice in the zen mode
+
+For the pull request with the fixes from the review of #31 (`komugi-pr/9-review-31`), where the notice moves to the game's buttons so that the zen mode keeps it. Taken by `zen-check.mjs` (same environment variables) against a local server on that branch, with the model download blocked:
+
+| File | What it shows |
+|---|---|
+| `12-komugi-failed-notice.png` | Why Komugi could not move, and Try again, under the move list |
+| `13-zen-komugi-failed.png` | The same in the zen mode |
